@@ -73,9 +73,12 @@ export function evaluate(expression: string): string {
     }
     return power();
   }
-
+  /*
   const term = () => binary(unary, '*x%');
   const expr = () => binary(term, '+-/');
+  */
+  const term = () => binary(unary, '*x/%');
+  const expr = () => binary(term, '+-');
 
   const res = expr();
   if (peek() !== '') {

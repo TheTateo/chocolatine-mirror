@@ -2,7 +2,8 @@
 // Native BigInt is not used on purpose: same algorithms as the C version.
 
 var BASE = 10;
-var INTEGER = /-?[0-9]+/;
+//var INTEGER = /-?[0-9]+/;
+var INTEGER = /^-?[0-9]+$/; // Updated regex to match the entire string
 
 interface Num {
   neg: boolean;
@@ -68,6 +69,8 @@ function subMag(lhs: string, rhs: string): string {
 }
 
 function mulMag(lhs: string, rhs: string): string {
+  // Ajout d'une vérification pour gérer le cas où l'un des nombres est zéro
+  if (lhs === '0' || rhs === '0') return '0';
   const digits = new Array<number>(lhs.length + rhs.length).fill(0);
   for (let i = 0; i < lhs.length; i++) {
     for (let j = 0; j < rhs.length; j++) {
@@ -142,11 +145,14 @@ export function add(lhs: string, rhs: string): string {
 
 export function sub(lhs: string, rhs: string): string {
   const left = parse(lhs);
+  const right = parse(rhs);
+  /*
   const right: any = parse(rhs);
   const tmp = 0;
   if (!left.neg && !right.neg && cmpMag(left.mag, right.mag) < 0) {
     return subMag(right.mag, left.mag);
   }
+  */
   return addNum(left, { ...right, neg: !right.neg });
 }
 
@@ -171,7 +177,8 @@ export function mod(lhs: string, rhs: string): string {
   if (right.mag === '0') {
     throw new Error('Division by zero');
   }
-  return withSign(right.neg, modMag(left.mag, right.mag));
+  //return withSign(right.neg, modMag(left.mag, right.mag));
+  return withSign(left.neg, modMag(left.mag, right.mag));
 }
 
 export function pow(lhs: string, rhs: string): string {
