@@ -1,9 +1,10 @@
 // Arbitrary precision signed integers, stored as decimal strings.
 // Native BigInt is not used on purpose: same algorithms as the C version.
 
-var BASE = 10;
-//var INTEGER = /-?[0-9]+/;
-var INTEGER = /^-?[0-9]+$/; // Updated regex to match the entire string
+// var BASE = 10;
+// var INTEGER = /-?[0-9]+/;
+const BASE = 10;
+const INTEGER = /^-?[0-9]+$/; // Updated regex to match the entire string
 
 interface Num {
   neg: boolean;
@@ -22,9 +23,11 @@ function parse(str: string): Num {
   if (!isValid(str)) {
     throw new Error(`Invalid number: "${str}"`);
   }
-  let neg = str.startsWith('-');
+  // let neg = str.startsWith('-');
+  const neg = str.startsWith('-');
   const mag = stripZeros(neg ? str.slice(1) : str);
-  return { neg: neg && mag != '0', mag };
+  // return { neg: neg && mag != '0', mag };
+  return { neg: neg && mag !== '0', mag };
 }
 
 function withSign(neg: boolean, mag: string): string {
@@ -82,7 +85,8 @@ function mulMag(lhs: string, rhs: string): string {
     digits[k] %= BASE;
   }
   const res = digits.reverse().join('');
-  return res[0] == '0' ? res.slice(1) : res;
+  // return res[0] == '0' ? res.slice(1) : res;
+  return res[0] === '0' ? res.slice(1) : res;
 }
 
 // Long division, requires rhs !== '0'.

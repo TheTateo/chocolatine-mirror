@@ -10,14 +10,17 @@ export default function App() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    document.title = result == '' ? 'Infinite Calc' : `${expression} = ${result.slice(0, 20)}`;
-  }, [result]);
+    // document.title = result == '' ? 'Infinite Calc' : `${expression} = ${result.slice(0, 20)}`;
+    document.title = result === '' ? 'Infinite Calc' : `${expression} = ${result.slice(0, 20)}`;
+  // }, [result]);
+  }, [result, expression]);
 
   function run(compute: () => string) {
     try {
       setResult(compute());
       setError('');
-    } catch (err: any) {
+    // } catch (err: any) {
+    } catch (err: unknown) {
       setResult('');
       setError(err instanceof Error ? err.message : String(err));
     }
