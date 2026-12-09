@@ -1,10 +1,12 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { add } from './bignum';
-import { evalute } from './evaluate';
+// import { evalute } from './evaluate';
+import { evaluate } from './evaluate';
 
 export default function App() {
   const [expression, setExpression] = useState('');
-  const [result, setResult] = useState<string>(0);
+  // const [result, setResult] = useState<string>(0);
+  const [result, setResult] = useState<string>('');
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -23,7 +25,8 @@ export default function App() {
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    run(() => evalute(expression));
+    // run(() => evalute(expression));
+    run(() => evaluate(expression));
   }
 
   return (
@@ -35,7 +38,7 @@ export default function App() {
           <input value={expression} onChange={(e) => setExpression(e.target.value)} placeholder="(2 + 3) * 4" />
         </label>
         <button type="submit">=</button>
-        <button type="button" onClick={() => run(() => add(result || '0', 1))}>
+        <button type="button" onClick={() => run(() => add(result || '0', '1'))}>
           Result + 1
         </button>
       </form>
