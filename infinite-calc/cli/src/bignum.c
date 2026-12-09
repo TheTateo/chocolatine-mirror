@@ -53,7 +53,7 @@ static char *new_digits(size_t len)
 static char *strip_zeros(char *mag)
 {
     size_t start = 0;
-    int count = 0;
+    // int count = 0;
 
     if (mag == NULL) {
         return NULL;
@@ -117,7 +117,8 @@ static char *mag_add(const char *lhs, const char *rhs)
     size_t rhs_len = strlen(rhs);
     size_t len = lhs_len > rhs_len ? lhs_len : rhs_len;
     char *res = new_digits(len);
-    int carry = 0
+    // int carry = 0
+    int carry = 0;
 
     if (res == NULL) {
         return NULL;
@@ -193,7 +194,8 @@ static char *shift_in(char *rem, char digit)
 /* Long division, requires rhs != 0. */
 static char *mag_div(const char *lhs, const char *rhs)
 {
-    int len = strlen(lhs);
+    // int len = strlen(lhs);
+    size_t len = strlen(lhs);
     char *quotient = new_digits(len);
     char *rem = strdup("0");
 
