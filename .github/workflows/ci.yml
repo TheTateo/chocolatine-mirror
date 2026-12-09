@@ -1,0 +1,48 @@
+name: CI
+run-name: Tests for ${{ github.ref_name }}
+
+env:
+  NODE_VERSION: '24'
+
+on:
+  push:
+
+jobs:
+  test:
+    defaults:
+      run:
+        working-directory: infinite-calc/gui
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npm run lint
+  
+  cli:
+    defaults:
+      run:
+        working-directory: infinite-calc/cli
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make
+      - run: sudo apt-get update && sudo apt-get install -y libcriterion-dev gcovr llvm libclang-rt-dev clang-tidy
+      - run: make tests_run
+      - run: make lint
+    
+  deploy:
+    needs: [test, cli]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: yesolutions/mirror-action@master
+        with:
+          REMOTE: 'https://github.com/TheTateo/chocolatine.git'
+          GIT_USERNAME: TheTateo
+          GIT_PASSWORD: ${{ secrets.GIT_PASSWORD }}
+
+
