@@ -91,7 +91,7 @@ static char *parse_power(parser_t *parser)
         res = combine(res, '^', parse_primary(parser));
     }
     */
-    if (res != NULL && peak(parser) == '^') {
+    if (res != NULL && peek(parser) == '^') {
         parser->pos++;
         res = combine(res, '^', parse_unary(parser));
     }
@@ -122,7 +122,7 @@ static char *parse_term(parser_t *parser)
 
 static char *parse_expr(parser_t *parser)
 {
-    // char *res = parse_term(parser);
+    char *res = parse_term(parser);
     char operator = peek(parser);
     /*
     if (res != NULL && (operator == '+' || operator == '-')) {
