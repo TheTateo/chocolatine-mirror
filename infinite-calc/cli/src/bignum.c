@@ -14,10 +14,12 @@ typedef char *(*operation_t)(number_t, number_t);
 
 bool bignum_is_valid(const char *str)
 {
-    if (str == NULL)
+    if (str == NULL) {
         return false;
-    if (*str == '-')
+    }
+    if (*str == '-') {
         str++;
+    }
     if (*str == '\0') {
         return false;
     }
@@ -31,12 +33,14 @@ bool bignum_is_valid(const char *str)
 
 static int to_digit(const char *mag, size_t len, size_t pos)
 {
-    return pos < len ? mag[len - 1 - pos] - 48 : 0;
+    // Ancienne forme : return pos < len ? mag[len - 1 - pos] - 48 : 0;
+    return pos < len ? mag[len - 1 - pos] - '0' : 0;
 }
 
 static char to_char(int digit)
 {
-    return (char)(48 + digit);
+    // Ancienne forme : return (char)(48 + digit);
+    return (char)('0' + digit);
 }
 
 static char *new_digits(size_t len)
@@ -100,15 +104,17 @@ static char *with_sign(bool neg, char *mag)
     return signed_mag;
 }
 
-static int mag_cmp(const char *a, const char *b)
+// Ancienne signature : static int mag_cmp(const char *a, const char *b)
+static int mag_cmp(const char *lhs, const char *rhs)
 {
-    size_t lhs_len = strlen(a);
-    size_t rhs_len = strlen(b);
+    size_t lhs_len = strlen(lhs);
+    size_t rhs_len = strlen(rhs);
 
     if (lhs_len != rhs_len) {
         return lhs_len < rhs_len ? -1 : 1;
     }
-    return strcmp(a, b);
+    // Ancienne forme : return strcmp(a, b);
+    return strcmp(lhs, rhs);
 }
 
 static char *mag_add(const char *lhs, const char *rhs)
