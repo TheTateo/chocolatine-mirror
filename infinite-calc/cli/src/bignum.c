@@ -116,7 +116,8 @@ static char *mag_add(const char *lhs, const char *rhs)
     size_t lhs_len = strlen(lhs);
     size_t rhs_len = strlen(rhs);
     size_t len = lhs_len > rhs_len ? lhs_len : rhs_len;
-    char *res = new_digits(len);
+    // char *res = new_digits(len);
+    char *res = new_digits(len + 1);
     // int carry = 0
     int carry = 0;
 
@@ -126,9 +127,12 @@ static char *mag_add(const char *lhs, const char *rhs)
     for (size_t i = 0; i < len; i++) {
         int sum = to_digit(lhs, lhs_len, i) + to_digit(rhs, rhs_len, i) + carry;
 
-        res[len - 1 - i] = to_char(sum % BASE);
+        // res[len - 1 - i] = to_char(sum % BASE);
+        res[len - i] = to_char(sum % BASE);
         carry = sum / BASE;
     }
+    // Add the final carry if it exists. The result is one digit longer than the inputs.
+    res[0] = to_char(carry);
     return strip_zeros(res);
 }
 
@@ -290,7 +294,8 @@ static char *op_div(number_t lhs, number_t rhs)
     if (strcmp(rhs.mag, "0") == 0) {
         return NULL;
     }
-    return mag_div(lhs.mag, rhs.mag);
+    // return mag_div(lhs.mag, rhs.mag);
+    return with_sign(lhs.neg != rhs.neg, mag_div(lhs.mag, rhs.mag));
 }
 
 static char *apply(const char *lhs_str, const char *rhs_str, operation_t operation)
@@ -316,6 +321,8 @@ char *bignum_normalize(const char *str)
     if (!parse(str, &num)) {
         return NULL;
     }
+    // Add a check for negative zero and convert it to positive zero.
+    num.mag = strip_zeros(num.mag);
     return with_sign(num.neg, num.mag);
 }
 
