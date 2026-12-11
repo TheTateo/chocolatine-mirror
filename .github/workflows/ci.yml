@@ -2,7 +2,7 @@ name: CI
 run-name: Tests for ${{ github.ref_name }}
 
 env:
-  NODE_VERSION: '24'
+  NODE_VERSION: '26'
 
 on:
   push:
