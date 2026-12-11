@@ -8,7 +8,7 @@ on:
   push:
 
 jobs:
-  test:
+  gui:
     defaults:
       run:
         working-directory: infinite-calc/gui
@@ -33,7 +33,7 @@ jobs:
       - run: make lint
     
   mirror:
-    needs: [test, cli]
+    needs: [gui, cli]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
