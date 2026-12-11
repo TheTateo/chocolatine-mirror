@@ -1,10 +1,7 @@
 name: CI
 run-name: Tests for ${{ github.ref_name }}
 
-on:
-  push:
-  # Permet de relancer le pipeline à la main (onglet Actions > Run workflow).
-  workflow_dispatch:
+on: push
 
 jobs:
   gui:
@@ -32,52 +29,15 @@ jobs:
       - run: make lint
 
   mirror:
-    # Le code n'est répliqué que si les deux versions compilent, passent leurs
-    # tests et leur lint. Un push cassé n'atteint donc jamais le miroir.
     needs: [gui, cli]
-
-    # Garde-fou anti-boucle. Le miroir reçoit aussi ce fichier : sans cette
-    # condition, l'arrivée du fichier dans le miroir relancerait le pipeline,
-    # qui repousserait vers le miroir, sans fin. Le job ne tourne donc que
-    # dans le dépôt de travail.
     if: github.repository == 'TheTateo/chocolatine'
-
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
         with:
-          # Historique complet : le miroir doit recevoir tous les commits,
-          # pas seulement le dernier.
           fetch-depth: 0
-
-      # Échoue avec un message lisible plutôt qu'avec un « git push » refusé
-      # et une sortie d'erreur difficile à interpréter.
-      - name: Verify mirror credentials
-        env:
-          SSH_PRIVATE_KEY: ${{ secrets.GIT_SSH_PRIVATE_KEY }}
-        run: |
-          if [ -z "$SSH_PRIVATE_KEY" ]; then
-            echo "::error::Secret GIT_SSH_PRIVATE_KEY absent de TheTateo/chocolatine."
-            echo "Settings > Secrets and variables > Actions > New repository secret"
-            exit 1
-          fi
-          mkdir -p ~/.ssh
-          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
-          chmod 600 ~/.ssh/id_rsa
-          AUTHOUT=$(ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -T git@github.com 2>&1 || true)
-          echo "$AUTHOUT"
-          echo "$AUTHOUT" | grep -q "successfully authenticated" || {
-            echo "::error::Clé SSH refusée par GitHub. Enregistre la clé publique en deploy key avec droit d'écriture sur TheTateo/chocolatine-mirror, ou sur le compte."
-            exit 1
-          }
-
-      - name: Mirror to chocolatine-mirror
-        # Version épinglée : un pipeline ne doit pas changer de comportement
-        # sans qu'un commit ne le montre.
-        uses: yesolutions/mirror-action@v0.7.0
+      - uses: yesolutions/mirror-action@v0.7.0
         with:
           REMOTE: 'git@github.com:TheTateo/chocolatine-mirror.git'
           GIT_SSH_PRIVATE_KEY: ${{ secrets.GIT_SSH_PRIVATE_KEY }}
-          # Le runner est éphémère et ne parle qu'à github.com. La vérification
-          # d'hôte peut être rétablie via GIT_SSH_KNOWN_HOSTS (voir README).
           GIT_SSH_NO_VERIFY_HOST: "true"
