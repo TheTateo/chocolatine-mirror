@@ -15,7 +15,7 @@ jobs:
       - run: npm run build
       - run: npm test
       - run: npm run lint
-  
+
   cli:
     defaults:
       run:
@@ -27,7 +27,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y libcriterion-dev gcovr llvm libclang-rt-dev clang-tidy
       - run: make tests_run
       - run: make lint
-    
+
   mirror:
     needs: [gui, cli]
     if: github.repository == 'TheTateo/chocolatine'
@@ -40,4 +40,6 @@ jobs:
         with:
           REMOTE: 'git@github.com:TheTateo/chocolatine-mirror.git'
           GIT_SSH_PRIVATE_KEY: ${{ secrets.GIT_SSH_PRIVATE_KEY }}
-          GIT_SSH_NO_VERIFY_HOST: "true"
+          GIT_SSH_KNOWN_HOSTS: true
+
+
