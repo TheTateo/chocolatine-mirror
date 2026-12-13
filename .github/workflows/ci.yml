@@ -1,8 +1,7 @@
 name: CI
 run-name: Tests for ${{ github.ref_name }}
 
-on:
-  push:
+on: push
 
 jobs:
   gui:
@@ -11,10 +10,10 @@ jobs:
         working-directory: infinite-calc/gui
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - run: npm ci
-      - run: npm test
       - run: npm run build
+      - run: npm test
       - run: npm run lint
   
   cli:
@@ -23,7 +22,7 @@ jobs:
         working-directory: infinite-calc/cli
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - run: make
       - run: sudo apt-get update && sudo apt-get install -y libcriterion-dev gcovr llvm libclang-rt-dev clang-tidy
       - run: make tests_run
@@ -31,15 +30,14 @@ jobs:
     
   mirror:
     needs: [gui, cli]
+    if: github.repository == 'TheTateo/chocolatine'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: yesolutions/mirror-action@master
+      - uses: yesolutions/mirror-action@v0.7.0
         with:
           REMOTE: 'git@github.com:TheTateo/chocolatine-mirror.git'
           GIT_SSH_PRIVATE_KEY: ${{ secrets.GIT_SSH_PRIVATE_KEY }}
-          GIT_SSH_KNOWN_HOSTS: true
-
-
+          GIT_SSH_NO_VERIFY_HOST: "true"
