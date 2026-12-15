@@ -31,7 +31,7 @@ function parse(str: string): Num {
 }
 
 function withSign(neg: boolean, mag: string): string {
-  return neg && mag !== '0' ? `-${mag}` : mag;
+  return neg && mag != '0' ? `-${mag}` : mag;
 }
 
 function digitAt(mag: string, pos: number): number {
