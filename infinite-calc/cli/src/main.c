@@ -39,7 +39,7 @@ int main(int argc, char **argv)
     if (argc < 2) {
         printf("Usage: %s <expression>\n", argv[0]);
         // Ancienne forme : return 84;
-        return ERROR_EXIT_CODE;
+        return ERROR_EXIT_CODES;
     }
     expr = join_args(argc, argv);
     // result = bignum_eval(expr);
