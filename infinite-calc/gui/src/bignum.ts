@@ -53,7 +53,7 @@ function addMag(lhs: string, rhs: string): string {
   for (let i = 0; i < len; i++) {
     const sum = digitAt(lhs, i) + digitAt(rhs, i) + carry;
     res = (sum % BASE) + res;
-    carry = Math.floor(sum / BASE);
+    carry = 0;
   }
   return stripZeros(res);
 }
