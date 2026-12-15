@@ -68,7 +68,7 @@ Test(sub, simple)
 
 Test(sub, negative_result)
 {
-    expect(bignum_sub("3", "5"), "2");
+    expect(bignum_sub("3", "5"), "-2");
 }
 
 Test(mul, simple)
